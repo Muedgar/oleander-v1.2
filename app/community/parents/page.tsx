@@ -7,10 +7,15 @@ import { pageMetadata } from "@/lib/seo";
 const page = comingSoonPages.parents;
 
 export const metadata: Metadata = pageMetadata({
-  title: `${page.title} | Coming Soon`,
+  title: "Parents",
   description: page.description,
   path: page.path,
-  keywords: ["Oleander parents", "school parent resources"],
+  keywords: [
+    "Oleander parents",
+    "school parent information",
+    "parent communication Kigali",
+    "school updates for parents",
+  ],
 });
 
 export default function ParentsPage() {

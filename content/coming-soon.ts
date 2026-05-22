@@ -4,14 +4,14 @@ export const comingSoonPages = {
     eyebrow: "Learning",
     title: "Nursery",
     description:
-      "A future page for Oleander's early years experience, shaped around care, play, confidence, and discovery.",
+      "Information about the nursery section, including early learning, classroom routines, play, and child development.",
     parentLabel: "Learning",
     parentHref: "/school-values",
     preview: [
-      "Early years rhythm",
-      "Classroom atmosphere",
-      "Care and discovery",
-      "Family preparation",
+      "Early learning",
+      "Classroom routines",
+      "Play and social skills",
+      "Parent preparation",
     ],
   },
   primary: {
@@ -19,12 +19,12 @@ export const comingSoonPages = {
     eyebrow: "Learning",
     title: "Primary",
     description:
-      "A future page for the primary school journey, from strong academic foundations to confident, curious learners.",
+      "Information about the primary section, including core subjects, study habits, class progression, and pupil support.",
     parentLabel: "Learning",
     parentHref: "/school-values",
     preview: [
       "Core subjects",
-      "Learner confidence",
+      "Study habits",
       "Daily routines",
       "Growth milestones",
     ],
@@ -34,14 +34,14 @@ export const comingSoonPages = {
     eyebrow: "Learning",
     title: "Creative Learning",
     description:
-      "A future page for art, expression, practical curiosity, and the moments where children learn by making.",
+      "Information about creative and practical activities that help pupils participate, express ideas, and develop talents.",
     parentLabel: "Learning",
     parentHref: "/school-values",
     preview: [
       "Art and expression",
-      "Hands-on discovery",
+      "Practical activities",
       "Student work",
-      "Creative confidence",
+      "Talent development",
     ],
   },
   parents: {
@@ -49,7 +49,7 @@ export const comingSoonPages = {
     eyebrow: "Community",
     title: "Parents",
     description:
-      "A future parent hub for updates, school communication, preparation notes, and family resources.",
+      "Information for parents and guardians, including school communication, term updates, meetings, and family reminders.",
     parentLabel: "Community",
     parentHref: "/donation",
     preview: [
@@ -64,13 +64,13 @@ export const comingSoonPages = {
     eyebrow: "Community",
     title: "Teachers",
     description:
-      "A future page introducing the people, care, and professional culture behind each Oleander school day.",
+      "Information about the teaching staff, classroom support, learning guidance, and pupil care at school.",
     parentLabel: "Community",
     parentHref: "/donation",
     preview: [
-      "Teacher stories",
+      "Teacher information",
       "Classroom care",
-      "Learning culture",
+      "Learning guidance",
       "Staff highlights",
     ],
   },

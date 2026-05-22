@@ -1,12 +1,12 @@
 export const admissionsPage = {
   eyebrow: "Admissions",
-  title: "Begin your child's journey at Oleander.",
+  title: "Admissions at Oleander Nursery and Primary School",
   intro:
-    "Starting admission should feel clear and personal. Share a few details about your child, and the school will follow up with the next steps.",
+    "Parents and guardians can contact the school to ask about available places, required documents, class placement, and the next steps.",
   journey: {
     eyebrow: "How it works",
-    title: "A simple path from first inquiry to school welcome.",
-    body: "The admissions team uses this information to understand your child's learning stage, family contacts, health needs, and available documents.",
+    title: "A clear process for parents and guardians.",
+    body: "The school uses the information shared to understand the learner's class level, previous school, parent contacts, health notes, and available documents.",
   },
   steps: [
     {
@@ -44,27 +44,27 @@ export const admissionsPage = {
         name: "studentNames",
         label: "Student Names",
         type: "text",
-        placeholder: "e.g. Mugabo Greg",
+        placeholder: "e.g. Student full name",
         required: true,
       },
       {
         name: "previousYearOfStudy",
         label: "Previous Year of Study",
         type: "text",
-        placeholder: "e.g. P3 or Primary 3",
+        placeholder: "e.g. Nursery 2 or Primary 3",
       },
       {
         name: "currentYearOfStudy",
         label: "Current or Next Year of Study",
         type: "text",
-        placeholder: "e.g. P4 or Primary 4",
+        placeholder: "e.g. Nursery 3 or Primary 4",
         required: true,
       },
       {
         name: "previousSchool",
         label: "Previous School",
         type: "text",
-        placeholder: "e.g. X Primary School",
+        placeholder: "e.g. Previous school name",
       },
       {
         name: "dateOfBirth",
@@ -75,13 +75,13 @@ export const admissionsPage = {
         name: "placeOfBirth",
         label: "Place of Birth",
         type: "text",
-        placeholder: "e.g. Kacyiru, Kigali - Rwanda",
+        placeholder: "e.g. Place of birth",
       },
       {
         name: "studentAddress",
         label: "Student Address",
         type: "text",
-        placeholder: "e.g. Kimironko, Gasabo",
+        placeholder: "e.g. Current home address",
       },
       {
         name: "fatherNames",
@@ -109,13 +109,14 @@ export const admissionsPage = {
         name: "email",
         label: "Email Address",
         type: "email",
-        placeholder: "e.g. parent@example.com",
+        placeholder: "e.g. parent@email.com",
       },
       {
         name: "studentHealth",
         label: "Student Health Notes",
         type: "textarea",
-          placeholder: "Mention any health situation where your child may need extra care.",
+        placeholder:
+          "Mention any health situation where your child may need extra care.",
       },
       {
         name: "supportingDocuments",

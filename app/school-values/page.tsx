@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRightIcon, LeafIcon } from "lucide-react";
 
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { schoolValuesPage } from "@/content/school-values";
 import { pageMetadata } from "@/lib/seo";
@@ -14,9 +14,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/school-values/",
   keywords: [
     "Oleander values",
-    "school values Rwanda",
+    "school values Kigali",
     "wisdom knowledge integrity",
-    "character education Kigali",
+    "primary school values",
+    "nursery school values",
   ],
 });
 
@@ -100,13 +101,15 @@ export default function SchoolValuesPage() {
           </RevealOnScroll>
           <RevealOnScroll delay={120} className="flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/student-life">
+              <ScrollResetLink href="/student-life">
                 See Life at Oleander
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/admission-process">Begin Admission</Link>
+              <ScrollResetLink href="/admission-process">
+                Begin Admission
+              </ScrollResetLink>
             </Button>
           </RevealOnScroll>
         </Container>

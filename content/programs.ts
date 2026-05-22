@@ -1,11 +1,11 @@
 export const programsPage = {
   eyebrow: "Nturi Wenyine",
-  title: "You are not alone.",
+  title: "Student Support Program",
   intro:
-    "Oleander's signature support program helps vulnerable children stay in school, feel seen, and continue growing with dignity.",
+    "Nturi Wenyine helps vulnerable learners remain in school by supporting education needs and communication with sponsors or guardians.",
   hero: {
-    title: "A promise of care beyond the classroom.",
-    body: "Nturi Wenyine means You Are Not Alone. It began as a small act of support and became a school commitment to keep vulnerable children connected to learning.",
+    title: "Helping children continue their education.",
+    body: "The program supports learners who may need help with school fees, study materials, counseling, and other education-related needs.",
     image: {
       src: "/images/student-life/student-life-01.jpg",
       alt: "Oleander pupils learning together in a classroom",
@@ -13,7 +13,7 @@ export const programsPage = {
   },
   program: {
     title: "Nturi Wenyine Program",
-    subtitle: "You Are Not Alone",
+    subtitle: "Student Support",
     summary:
       "The program helps and advocates for vulnerable children through education scholarships, counseling services, and sponsor-family communication.",
     focusAreas: [
@@ -52,8 +52,8 @@ export const programsPage = {
     ],
   },
   story: {
-    eyebrow: "The heart of the program",
-    title: "Support that helps a child stay in the story.",
-    body: "A school fee, a conversation, a report card, a sponsor update, a notebook in time. Each piece may look small on its own, but together they help a child remain present, encouraged, and able to continue.",
+    eyebrow: "Program support",
+    title: "Practical help for learners who need support.",
+    body: "Support may include school fees, learning materials, counseling, follow-up with families, and updates for sponsors.",
   },
 } as const;

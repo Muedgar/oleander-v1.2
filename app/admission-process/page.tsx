@@ -4,6 +4,7 @@ import { ArrowRightIcon, ClipboardCheckIcon } from "lucide-react";
 
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { admissionsPage } from "@/content/admissions";
 import { site } from "@/content/site";
@@ -16,8 +17,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/admission-process/",
   keywords: [
     "Oleander admissions",
-    "school admission Kigali",
-    "primary school application Rwanda",
+    "nursery school admission Kigali",
+    "primary school admission Kigali",
+    "school application Masaka",
   ],
 });
 
@@ -49,7 +51,9 @@ export default function AdmissionProcessPage() {
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link href="/student-life">Life at Oleander</Link>
+                  <ScrollResetLink href="/student-life">
+                    View Student Life
+                  </ScrollResetLink>
                 </Button>
               </div>
             </div>
@@ -91,7 +95,10 @@ export default function AdmissionProcessPage() {
         </Container>
       </section>
 
-      <section className="bg-background py-16 md:py-24">
+      <section
+        id="prepare"
+        className="scroll-mt-24 bg-background py-16 md:py-24"
+      >
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <RevealOnScroll className="space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">

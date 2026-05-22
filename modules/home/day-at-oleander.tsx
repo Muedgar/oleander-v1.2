@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { home } from "@/content/home";
 
@@ -43,10 +43,10 @@ export function DayAtOleander() {
                   variant="outline"
                   className="h-11 border-background/45 bg-background/10 px-5 text-background hover:bg-background hover:text-foreground"
                 >
-                  <Link href="/student-life">
+                  <ScrollResetLink href="/student-life">
                     See Life at Oleander
                     <ArrowRightIcon className="size-4" />
-                  </Link>
+                  </ScrollResetLink>
                 </Button>
               </div>
             </div>

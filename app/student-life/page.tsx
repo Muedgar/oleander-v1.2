@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from "lucide-react";
 
 import { GsapExperience } from "@/components/animation/gsap-experience";
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { currentEvents } from "@/content/current-events";
 import { studentLifePage } from "@/content/student-life";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: studentLifePage.eyebrow,
+  title: "Student Life",
   description: studentLifePage.intro,
   path: "/student-life/",
   keywords: [
-    "Life at Oleander",
     "Oleander student life",
-    "school community Kigali",
-    "school events Rwanda",
+    "school activities Kigali",
+    "school events Kigali",
+    "nursery and primary school life",
   ],
 });
 
@@ -58,10 +58,10 @@ export default function StudentLifePage() {
               size="lg"
               className="h-11 bg-background px-5 text-foreground hover:bg-background/86"
             >
-              <Link href="/admission-process">
-                Begin the Journey
+              <ScrollResetLink href="/admission-process">
+                Begin Admission
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
           </div>
         </Container>
@@ -80,7 +80,10 @@ export default function StudentLifePage() {
         </Container>
         </section>
 
-        <section className="bg-muted/70 py-16 md:py-28">
+        <section
+          id="a-day-at-oleander"
+          className="scroll-mt-24 bg-muted/70 py-16 md:py-28"
+        >
         <Container className="space-y-14">
           <RevealOnScroll className="max-w-3xl space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
@@ -130,7 +133,10 @@ export default function StudentLifePage() {
         </Container>
         </section>
 
-        <section className="bg-background py-16 md:py-28">
+        <section
+          id="events"
+          className="scroll-mt-24 bg-background py-16 md:py-28"
+        >
         <Container className="space-y-10">
           <RevealOnScroll className="max-w-3xl space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">

@@ -5,7 +5,7 @@ export const site = {
   description:
     "A nursery and primary school located in Gitaraga - Masaka, Kicukiro - Kigali, Rwanda.",
   seoDescription:
-    "Oleander Nursery and Primary School is a nursery and primary school in Gitaraga - Masaka, Kicukiro, Kigali, Rwanda, serving learners with wisdom, knowledge, and integrity.",
+    "Oleander Nursery and Primary School provides nursery and primary education for children in Gitaraga - Masaka, Kicukiro, Kigali.",
   foundedYear: 2015,
   studentCountLabel: "500+",
   location: {
@@ -27,7 +27,7 @@ export const site = {
     { day: "Sunday", hours: "Closed" },
   ],
   brand: {
-    primary: "#74bc41",
+    primary: "#86b53f",
     dark: "#232936",
   },
   logo: {

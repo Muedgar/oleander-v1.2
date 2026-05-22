@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 function pathOnly(href: string) {
   const [withoutHash] = href.split("#");
@@ -11,6 +11,33 @@ function pathOnly(href: string) {
   if (!path || path === "/") return "/";
 
   return path.replace(/\/$/, "");
+}
+
+function isInternalPageHref(href: string) {
+  return href.startsWith("/");
+}
+
+const scrollTopStorageKey = "oleander:scroll-top-path";
+
+export function getScrollTopStorageKey() {
+  return scrollTopStorageKey;
+}
+
+export function scrollToTopInstantly() {
+  const root = document.documentElement;
+  const body = document.body;
+  const originalScrollBehavior = root.style.scrollBehavior;
+  const originalBodyScrollBehavior = body.style.scrollBehavior;
+
+  root.style.scrollBehavior = "auto";
+  body.style.scrollBehavior = "auto";
+  root.scrollTop = 0;
+  body.scrollTop = 0;
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  window.requestAnimationFrame(() => {
+    root.style.scrollBehavior = originalScrollBehavior;
+    body.style.scrollBehavior = originalBodyScrollBehavior;
+  });
 }
 
 type ScrollResetLinkProps = Omit<
@@ -27,6 +54,7 @@ export function ScrollResetLink({
   ...props
 }: ScrollResetLinkProps) {
   const pathname = usePathname();
+  const router = useRouter();
 
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
@@ -39,19 +67,32 @@ export function ScrollResetLink({
       event.altKey ||
       event.button !== 0 ||
       (target && target !== "_self") ||
+      !isInternalPageHref(href) ||
       href.includes("#")
     ) {
       return;
     }
 
+    event.preventDefault();
+
     if (pathOnly(href) === pathOnly(pathname)) {
-      event.preventDefault();
       window.history.replaceState(null, "", href);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTopInstantly();
+      return;
     }
+
+    window.sessionStorage.setItem(scrollTopStorageKey, pathOnly(href));
+    scrollToTopInstantly();
+    router.push(href, { scroll: true });
   }
 
   return (
-    <Link href={href} onClick={handleClick} target={target} {...props} />
+    <Link
+      href={href}
+      onClick={handleClick}
+      scroll
+      target={target}
+      {...props}
+    />
   );
 }

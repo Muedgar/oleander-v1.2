@@ -1,34 +1,34 @@
 export const schoolValuesPage = {
-  eyebrow: "Our foundation",
-  title: "The values children grow with.",
+  eyebrow: "School values",
+  title: "Wisdom, Knowledge, and Integrity",
   intro:
-    "Oleander's values are not just words on a page. They shape how children learn, relate to others, make choices, and imagine their future.",
+    "Oleander teaches values through classroom expectations, school routines, teacher guidance, and the way pupils relate to others.",
   hero: {
-    title: "Wisdom, knowledge, and integrity become daily habits.",
-    body: "We teach values through ordinary school moments: how pupils speak, listen, try again, help one another, and take responsibility.",
+    title: "Values are part of daily school life.",
+    body: "Pupils are encouraged to respect others, work hard, tell the truth, take responsibility, and participate positively at school.",
   },
   families: [
     {
-      title: "Character",
-      body: "Children learn to act with honesty, dignity, humility, and kindness, even in small everyday choices.",
-      values: ["Godly Spirit", "Honesty", "Dignity", "Kindness"],
+      title: "Respect and Responsibility",
+      body: "Children learn to respect teachers, classmates, school property, and the responsibilities that come with learning.",
+      values: ["Respect", "Responsibility", "Dignity", "Kindness"],
     },
     {
-      title: "Confidence",
-      body: "We help pupils believe in their worth, express ideas, solve problems, and keep growing with courage.",
-      values: ["Self-Esteem", "Creativity", "Autonomy"],
+      title: "Learning and Discipline",
+      body: "Pupils are guided to study carefully, follow instructions, complete work, and build strong academic habits.",
+      values: ["Knowledge", "Discipline", "Effort", "Success"],
     },
     {
-      title: "Community",
-      body: "Respect and tolerance help children live peacefully with others and contribute positively to Rwanda.",
-      values: ["Respect", "Tolerance", "Patriotism"],
+      title: "Confidence and Creativity",
+      body: "Children are encouraged to speak, ask questions, participate in activities, and develop their talents.",
+      values: ["Confidence", "Creativity", "Participation"],
     },
     {
-      title: "Purpose",
-      body: "Aspiration and success are built through discipline, resilience, and a hopeful view of the future.",
-      values: ["Aspiration", "Success"],
+      title: "Community and Integrity",
+      body: "The school encourages honesty, cooperation, tolerance, and a positive attitude toward family and community.",
+      values: ["Integrity", "Honesty", "Tolerance", "Community"],
     },
   ],
   closingLine:
-    "Together, these values help children become thoughtful learners and responsible members of their community.",
+    "These values help pupils become responsible learners at school, at home, and in the community.",
 } as const;

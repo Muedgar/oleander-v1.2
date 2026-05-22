@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
@@ -12,7 +11,7 @@ export default function NotFound() {
         This page does not exist.
       </h1>
       <Button asChild>
-        <Link href="/">Return home</Link>
+        <ScrollResetLink href="/">Return home</ScrollResetLink>
       </Button>
     </main>
   );

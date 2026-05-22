@@ -51,7 +51,7 @@ export const currentEvents = [
   {
     title: "P6 Study Tour",
     category: "Study Tour",
-    summary: "A look at P6 study tour experiences from recent years.",
+    summary: "Photos and highlights from recent P6 study tours.",
     date: "",
     displayDate: "Recent study tours",
     time: "",

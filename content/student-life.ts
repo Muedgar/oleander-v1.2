@@ -1,35 +1,35 @@
 export const studentLifePage = {
   eyebrow: "Life at Oleander",
-  title: "A school day with room to learn, play, and belong.",
+  title: "Daily life at Oleander Nursery and Primary School.",
   intro:
-    "Step inside the daily rhythm of Oleander, where classroom focus, outdoor energy, talent, and community moments shape confident learners.",
+    "School life includes classroom lessons, play, activities, events, and regular support from teachers.",
   hero: {
     image: {
       src: "/images/student-life/student-life-04.jpg",
-      alt: "Oleander pupils playing outdoors with a teacher in Kigali",
+      alt: "Oleander pupils playing outdoors with a teacher",
     },
-    line: "Here, learning moves from the classroom to the playground and back again.",
+    line: "Children learn through lessons, routines, activities, and time with classmates.",
   },
   moments: [
     {
-      title: "Classroom focus",
-      body: "Pupils build steady habits through reading, writing, guided practice, and patient teacher support.",
+      title: "Classroom learning",
+      body: "Pupils build study habits through reading, writing, mathematics, guided practice, and teacher support.",
       image: {
         src: "/images/student-life/student-life-02.jpg",
         alt: "Oleander pupils writing during classroom learning",
       },
     },
     {
-      title: "Outdoor energy",
-      body: "Movement, play, and teamwork give children another way to grow in confidence.",
+      title: "Play and recreation",
+      body: "Games, movement, and teamwork help children develop social skills, confidence, and cooperation.",
       image: {
         src: "/images/student-life/student-life-04.jpg",
         alt: "Oleander pupils playing outside during school life",
       },
     },
     {
-      title: "Shared community",
-      body: "Events, ceremonies, study tours, and talent moments bring pupils, parents, and teachers together.",
+      title: "School community",
+      body: "Events, ceremonies, study tours, and talent activities bring pupils, parents, and teachers together.",
       image: {
         src: "/images/student-life/student-life-01.jpg",
         alt: "Oleander pupils learning together at school",
@@ -37,14 +37,14 @@ export const studentLifePage = {
     },
   ],
   gallery: {
-    eyebrow: "School atmosphere",
-    title: "Small scenes, real confidence.",
-    body: "The everyday details matter: a question answered, a page completed, a game shared, a child encouraged to try again.",
+    eyebrow: "Student life",
+    title: "A school day with learning, activity, and support.",
+    body: "Daily progress happens through lessons completed, questions answered, friendships built, and children encouraged to keep trying.",
   },
   events: {
-    eyebrow: "Community moments",
-    title: "Events that carry the Oleander spirit.",
-    body: "Current school events stay part of the story, but they support the larger picture: children growing inside an active, caring community.",
+    eyebrow: "School events",
+    title: "Events and activities for pupils and families.",
+    body: "School events give pupils opportunities to participate, celebrate achievements, and share important moments with families.",
   },
   featuredImages: [
     {

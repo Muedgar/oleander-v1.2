@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { home } from "@/content/home";
 
@@ -39,10 +39,10 @@ export function FeaturedEventsHero() {
               size="lg"
               className="h-11 bg-background px-5 text-foreground hover:bg-background/86"
             >
-              <Link href="/admission-process">
+              <ScrollResetLink href="/admission-process">
                 {home.hero.primaryCta}
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
             <Button
               asChild
@@ -50,7 +50,9 @@ export function FeaturedEventsHero() {
               variant="outline"
               className="h-11 border-background/45 bg-background/10 px-5 text-background hover:bg-background hover:text-foreground"
             >
-              <Link href="/student-life">{home.hero.secondaryCta}</Link>
+              <ScrollResetLink href="/student-life">
+                {home.hero.secondaryCta}
+              </ScrollResetLink>
             </Button>
           </div>
         </div>

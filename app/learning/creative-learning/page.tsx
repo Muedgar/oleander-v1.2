@@ -7,10 +7,15 @@ import { pageMetadata } from "@/lib/seo";
 const page = comingSoonPages.creativeLearning;
 
 export const metadata: Metadata = pageMetadata({
-  title: `${page.title} | Coming Soon`,
+  title: "Creative Learning",
   description: page.description,
   path: page.path,
-  keywords: ["creative learning", "Oleander creative learning"],
+  keywords: [
+    "creative learning",
+    "Oleander creative learning",
+    "school activities Kigali",
+    "student talent activities",
+  ],
 });
 
 export default function CreativeLearningPage() {

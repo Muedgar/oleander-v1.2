@@ -7,10 +7,15 @@ import { pageMetadata } from "@/lib/seo";
 const page = comingSoonPages.nursery;
 
 export const metadata: Metadata = pageMetadata({
-  title: `${page.title} | Coming Soon`,
+  title: "Nursery",
   description: page.description,
   path: page.path,
-  keywords: ["Oleander nursery", "nursery school Kigali"],
+  keywords: [
+    "Oleander nursery",
+    "nursery school Kigali",
+    "early childhood education Kigali",
+    "nursery school Masaka",
+  ],
 });
 
 export default function NurseryPage() {

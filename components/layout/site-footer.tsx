@@ -18,8 +18,8 @@ export function SiteFooter() {
             {site.description}
           </p>
           <p className="max-w-sm text-sm leading-6 text-white/60">
-            A warm school community in Kigali shaped by curiosity, confidence,
-            care, and practical support for children.
+            A school community in Kigali focused on learning, discipline, care,
+            and practical support for children.
           </p>
         </div>
 

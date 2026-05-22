@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowRightIcon,
   BookOpenCheckIcon,
@@ -9,6 +8,7 @@ import {
 
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { currentEvents } from "@/content/current-events";
 import { home } from "@/content/home";
@@ -93,10 +93,10 @@ export function HomeHighlights() {
               variant="brand"
               className="h-11 px-5"
             >
-              <Link href="/donation">
+              <ScrollResetLink href="/donation">
                 {home.nturiWenyine.cta}
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
           </RevealOnScroll>
         </Container>
@@ -120,7 +120,7 @@ export function HomeHighlights() {
           <div className="grid gap-3 sm:grid-cols-2">
             {currentEvents.map((event, index) => (
               <RevealOnScroll key={event.title} delay={index * 75}>
-                <Link
+                <ScrollResetLink
                   href="/student-life"
                   className="group block border-l-2 border-primary bg-card p-5 transition hover:-translate-y-0.5 hover:bg-background"
                 >
@@ -135,7 +135,7 @@ export function HomeHighlights() {
                       .filter(Boolean)
                       .join(" | ") || event.summary}
                   </p>
-                </Link>
+                </ScrollResetLink>
               </RevealOnScroll>
             ))}
           </div>
@@ -152,10 +152,10 @@ export function HomeHighlights() {
           </RevealOnScroll>
           <RevealOnScroll delay={120} className="flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/admission-process">
+              <ScrollResetLink href="/admission-process">
                 Admission Process
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
             <Button
               asChild
@@ -163,7 +163,7 @@ export function HomeHighlights() {
               variant="outline"
               className="border-background/35 bg-transparent text-background hover:bg-background hover:text-foreground"
             >
-              <Link href={phoneHref}>Call {site.shortName}</Link>
+              <a href={phoneHref}>Call {site.shortName}</a>
             </Button>
           </RevealOnScroll>
         </Container>

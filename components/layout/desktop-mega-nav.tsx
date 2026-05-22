@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react";
 
@@ -42,17 +43,40 @@ function isGroupActive(item: NavItem, pathname: string) {
 
 export function DesktopMegaNav() {
   const pathname = usePathname();
+  const [openItem, setOpenItem] = React.useState<{
+    href: string;
+    pathname: string;
+  } | null>(null);
+
+  function closeMenu() {
+    setOpenItem(null);
+  }
 
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+    <nav
+      className="hidden items-center gap-1 lg:flex"
+      aria-label="Primary"
+      onMouseLeave={closeMenu}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closeMenu();
+      }}
+    >
       {navigation.main.map((item) => {
         const active = isGroupActive(item, pathname);
+        const open = openItem?.href === item.href && openItem.pathname === pathname;
 
         return (
-          <div className="group relative" key={item.href}>
+          <div
+            className="relative"
+            key={item.href}
+            onFocus={() => setOpenItem({ href: item.href, pathname })}
+            onMouseEnter={() => setOpenItem({ href: item.href, pathname })}
+          >
             <ScrollResetLink
               href={item.href}
               aria-current={active ? "page" : undefined}
+              aria-expanded={open}
+              onClick={closeMenu}
               className={cn(
                 "inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors",
                 active
@@ -62,12 +86,22 @@ export function DesktopMegaNav() {
             >
               {item.label}
               <ChevronDownIcon
-                className="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                className={cn(
+                  "size-3.5 transition-transform duration-200",
+                  open ? "rotate-180" : "",
+                )}
                 aria-hidden="true"
               />
             </ScrollResetLink>
 
-            <div className="invisible absolute left-1/2 top-full z-50 w-[min(92vw,34rem)] -translate-x-1/2 pt-3 opacity-0 transition duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div
+              className={cn(
+                "absolute left-1/2 top-full z-50 w-[min(92vw,34rem)] -translate-x-1/2 pt-3 transition duration-200 ease-out",
+                open
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-1 opacity-0",
+              )}
+            >
               <div className="overflow-hidden rounded-lg border border-foreground/10 bg-background shadow-[0_24px_70px_rgba(35,41,54,0.18)]">
                 <div className="border-b border-foreground/10 bg-muted/60 p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
@@ -107,6 +141,7 @@ export function DesktopMegaNav() {
                         className="group/item grid gap-1 rounded-md px-3 py-3 text-left transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                         href={child.href}
                         key={child.href}
+                        onClick={closeMenu}
                       >
                         <span className="flex items-center justify-between gap-4 text-sm font-semibold text-foreground">
                           {child.label}

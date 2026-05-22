@@ -14,9 +14,12 @@ export const defaultKeywords = [
   "nursery school Kigali",
   "primary school Kigali",
   "school in Masaka Kigali",
-  "private school Rwanda",
+  "nursery and primary school Masaka",
+  "school in Kicukiro",
+  "primary education Kigali",
+  "nursery education Kigali",
   "Nturi Wenyine",
-  "Kigali Rwanda school",
+  "student support program Kigali",
 ];
 
 type PageSeoInput = {

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import type { ComingSoonPage as ComingSoonPageContent } from "@/content/coming-soon";
 
@@ -28,16 +28,16 @@ export function ComingSoonPage({ page }: ComingSoonPageProps) {
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link href={page.parentHref}>
+                <ScrollResetLink href={page.parentHref}>
                   <ArrowLeftIcon className="size-4" />
-                  Back to {page.parentLabel}
-                </Link>
+                  View {page.parentLabel}
+                </ScrollResetLink>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="/admission-process">
-                  Talk to Admissions
+                <ScrollResetLink href="/admission-process">
+                  Contact Admissions
                   <ArrowRightIcon className="size-4" />
-                </Link>
+                </ScrollResetLink>
               </Button>
             </div>
           </div>
@@ -48,21 +48,25 @@ export function ComingSoonPage({ page }: ComingSoonPageProps) {
         <Container className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr]">
           <div className="space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              Coming soon
+              More information
             </p>
             <h2 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              This page has a place in the structure. The story is still being
-              shaped.
+              Information for this section is being prepared.
             </h2>
+            <p className="max-w-xl leading-8 text-muted-foreground">
+              The school is preparing clearer details for this section. In the
+              meantime, parents and guardians can contact the school directly
+              for current information.
+            </p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             {page.preview.map((item) => (
               <div
-                className="border-l-2 border-primary bg-background/72 px-4 py-4 text-sm font-semibold text-foreground"
+                className="border-l-2 border-primary bg-background/72 px-4 py-4"
                 key={item}
               >
-                {item}
+                <p className="text-sm font-semibold text-foreground">{item}</p>
               </div>
             ))}
           </div>

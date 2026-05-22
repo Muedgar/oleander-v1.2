@@ -7,10 +7,15 @@ import { pageMetadata } from "@/lib/seo";
 const page = comingSoonPages.teachers;
 
 export const metadata: Metadata = pageMetadata({
-  title: `${page.title} | Coming Soon`,
+  title: "Teachers",
   description: page.description,
   path: page.path,
-  keywords: ["Oleander teachers", "school teachers Kigali"],
+  keywords: [
+    "Oleander teachers",
+    "school teachers Kigali",
+    "classroom support",
+    "teaching staff",
+  ],
 });
 
 export default function TeachersPage() {

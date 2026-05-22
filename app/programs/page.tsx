@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRightIcon, CheckCircle2Icon, HeartHandshakeIcon } from "lucide-react";
 
 import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { Button } from "@/components/ui/button";
 import { programsPage } from "@/content/programs";
 import { pageMetadata } from "@/lib/seo";
@@ -15,9 +15,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/programs/",
   keywords: [
     "Nturi Wenyine program",
-    "You Are Not Alone",
-    "student sponsorship Rwanda",
-    "school support program Kigali",
+    "student support program",
+    "student sponsorship Kigali",
+    "school fees support Kigali",
+    "learning materials support",
   ],
 });
 
@@ -52,10 +53,10 @@ export default function ProgramsPage() {
               </p>
             </div>
             <Button asChild size="lg" variant="brand" className="h-11 px-5">
-              <Link href="/donation">
+              <ScrollResetLink href="/donation">
                 Support the Program
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
           </div>
         </Container>
@@ -116,7 +117,7 @@ export default function ProgramsPage() {
               Program timeline
             </p>
             <h2 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-              A small beginning, carried forward.
+              How the support program developed.
             </h2>
           </RevealOnScroll>
 
@@ -137,14 +138,17 @@ export default function ProgramsPage() {
         </Container>
       </section>
 
-      <section className="bg-foreground py-16 text-background md:py-24">
+      <section
+        id="ways-to-help"
+        className="scroll-mt-24 bg-foreground py-16 text-background md:py-24"
+      >
         <Container className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <RevealOnScroll className="space-y-4">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-              Ways to help
+              Ways to support learners
             </p>
             <h2 className="text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl">
-              Keep a child connected to learning.
+              Support can help a learner stay in school.
             </h2>
           </RevealOnScroll>
 
@@ -164,10 +168,10 @@ export default function ProgramsPage() {
               ))}
             </div>
             <Button asChild size="lg" variant="brand" className="h-11 px-5">
-              <Link href="/donation">
-                Get Involved
+              <ScrollResetLink href="/donation">
+                Send Support Interest
                 <ArrowRightIcon className="size-4" />
-              </Link>
+              </ScrollResetLink>
             </Button>
           </RevealOnScroll>
         </Container>
