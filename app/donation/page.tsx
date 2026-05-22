@@ -36,7 +36,7 @@ export default function DonationPage() {
               </div>
             ))}
           </div>
-          <Button asChild className="mt-6">
+          <Button asChild variant="brand" className="mt-6">
             <Link href={emailHref}>
               Contact the school
               <ArrowRightIcon className="size-4" />

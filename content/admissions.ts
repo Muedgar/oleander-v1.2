@@ -1,8 +1,13 @@
 export const admissionsPage = {
   eyebrow: "Admissions",
-  title: "Admission Process",
+  title: "Begin your child's journey at Oleander.",
   intro:
-    "Begin your child's admission process by preparing student, parent, guardian, health, and supporting document information.",
+    "Starting admission should feel clear and personal. Share a few details about your child, and the school will follow up with the next steps.",
+  journey: {
+    eyebrow: "How it works",
+    title: "A simple path from first inquiry to school welcome.",
+    body: "The admissions team uses this information to understand your child's learning stage, family contacts, health needs, and available documents.",
+  },
   steps: [
     {
       title: "Student Information",
@@ -110,14 +115,14 @@ export const admissionsPage = {
         name: "studentHealth",
         label: "Student Health Notes",
         type: "textarea",
-        placeholder: "Mention any health situation that needs extra care.",
+          placeholder: "Mention any health situation where your child may need extra care.",
       },
       {
         name: "supportingDocuments",
         label: "Supporting Documents Notes",
         type: "textarea",
         placeholder:
-          "Mention available report cards or documents. Attach files in your email client after submitting.",
+          "Mention available report cards or documents. You can attach files in your email client after submitting.",
       },
     ],
   },

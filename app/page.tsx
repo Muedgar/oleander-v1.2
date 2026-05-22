@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { GsapExperience } from "@/components/animation/gsap-experience";
+import { DayAtOleander } from "@/modules/home/day-at-oleander";
 import { FeaturedEventsHero } from "@/modules/home/featured-events-hero";
 import { HomeHighlights } from "@/modules/home/home-highlights";
 import { SchoolSnapshot } from "@/modules/home/school-snapshot";
@@ -16,10 +18,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Home() {
   return (
-    <main className="flex-1">
-      <FeaturedEventsHero />
-      <SchoolSnapshot />
-      <HomeHighlights />
-    </main>
+    <GsapExperience>
+      <main className="flex-1">
+        <FeaturedEventsHero />
+        <SchoolSnapshot />
+        <DayAtOleander />
+        <HomeHighlights />
+      </main>
+    </GsapExperience>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 
+import { ScrollResetLink } from "@/components/layout/scroll-reset-link";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,7 @@ type BrandMarkProps = {
 
 export function BrandMark({ compact = false, className }: BrandMarkProps) {
   return (
-    <Link
+    <ScrollResetLink
       href="/"
       className={cn(
         "group inline-flex min-w-0 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -39,6 +39,6 @@ export function BrandMark({ compact = false, className }: BrandMarkProps) {
           </span>
         </span>
       )}
-    </Link>
+    </ScrollResetLink>
   );
 }

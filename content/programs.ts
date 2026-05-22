@@ -1,8 +1,16 @@
 export const programsPage = {
-  eyebrow: "Our programs",
-  title: "Nturi Wenyine Program",
+  eyebrow: "Nturi Wenyine",
+  title: "You are not alone.",
   intro:
-    "Nturi Wenyine means You Are Not Alone. It is Oleander's support program for vulnerable children within the school catchment area.",
+    "Oleander's signature support program helps vulnerable children stay in school, feel seen, and continue growing with dignity.",
+  hero: {
+    title: "A promise of care beyond the classroom.",
+    body: "Nturi Wenyine means You Are Not Alone. It began as a small act of support and became a school commitment to keep vulnerable children connected to learning.",
+    image: {
+      src: "/images/student-life/student-life-01.jpg",
+      alt: "Oleander pupils learning together in a classroom",
+    },
+  },
   program: {
     title: "Nturi Wenyine Program",
     subtitle: "You Are Not Alone",
@@ -42,5 +50,10 @@ export const programsPage = {
       "Sponsor a student.",
       "Contact the school for sponsorship forms.",
     ],
+  },
+  story: {
+    eyebrow: "The heart of the program",
+    title: "Support that helps a child stay in the story.",
+    body: "A school fee, a conversation, a report card, a sponsor update, a notebook in time. Each piece may look small on its own, but together they help a child remain present, encouraged, and able to continue.",
   },
 } as const;

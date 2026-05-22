@@ -2,98 +2,141 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   BookOpenCheckIcon,
-  GraduationCapIcon,
   HandHeartIcon,
-  UsersRoundIcon,
+  HeartHandshakeIcon,
+  SproutIcon,
 } from "lucide-react";
 
+import { RevealOnScroll } from "@/components/animation/reveal-on-scroll";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { currentEvents } from "@/content/current-events";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
 
-const highlightIcons = [
-  HandHeartIcon,
-  BookOpenCheckIcon,
-  UsersRoundIcon,
-  GraduationCapIcon,
-];
+const pillarIcons = [HandHeartIcon, BookOpenCheckIcon, SproutIcon];
 
 export function HomeHighlights() {
   const phoneHref = `tel:${site.contacts.phones[0].replace(/\s/g, "")}`;
 
   return (
     <>
-      <section className="bg-muted py-16 md:py-24">
-        <Container className="space-y-10">
-          <div className="max-w-2xl space-y-4">
+      <section className="bg-background py-16 md:py-28">
+        <Container className="space-y-12">
+          <RevealOnScroll className="max-w-3xl space-y-5">
             <p className="text-sm font-semibold uppercase text-primary">
-              Why families choose ONPS
+              {home.pillars.eyebrow}
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Learning rooted in care, discipline, and opportunity.
+            <h2 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+              {home.pillars.title}
             </h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {home.highlights.map((item, index) => {
-              const Icon = highlightIcons[index];
+          </RevealOnScroll>
+          <div className="grid border-t border-foreground/12 md:grid-cols-3">
+            {home.pillars.items.map((item, index) => {
+              const Icon = pillarIcons[index];
 
               return (
-                <Card key={item.title} className="rounded-lg border-0 shadow-sm">
-                  <CardContent className="space-y-4 p-6">
-                    <span className="flex size-11 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                      <Icon className="size-5" />
-                    </span>
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-semibold">{item.title}</h3>
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        {item.body}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+                <RevealOnScroll
+                  key={item.title}
+                  delay={index * 110}
+                  className="space-y-5 border-b border-foreground/12 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+                >
+                  <span className="flex size-12 items-center justify-center rounded-md border border-primary/25 bg-primary/10 text-primary">
+                    <Icon className="size-5" />
+                  </span>
+                  <div className="space-y-3">
+                    <h3 className="text-2xl font-semibold">{item.title}</h3>
+                    <p className="text-base leading-7 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                </RevealOnScroll>
               );
             })}
           </div>
         </Container>
       </section>
 
-      <section className="bg-background py-16 md:py-24">
+      <section className="bg-foreground py-16 text-background md:py-28">
+        <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <RevealOnScroll className="space-y-6">
+            <span className="flex size-14 items-center justify-center rounded-md bg-accent text-accent-foreground">
+              <HeartHandshakeIcon className="size-6" />
+            </span>
+            <div className="space-y-4">
+              <p className="text-sm font-semibold uppercase text-accent">
+                {home.nturiWenyine.eyebrow}
+              </p>
+              <h2 className="max-w-2xl text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl">
+                {home.nturiWenyine.title}
+              </h2>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delay={120} className="space-y-8">
+            <p className="max-w-2xl text-xl leading-9 text-background/78 md:text-2xl md:leading-10">
+              {home.nturiWenyine.body}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {home.nturiWenyine.support.map((item) => (
+                <div
+                  key={item}
+                  className="border-l-2 border-accent bg-background/8 px-4 py-3 text-sm font-medium text-background/82"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            <Button
+              asChild
+              size="lg"
+              variant="brand"
+              className="h-11 px-5"
+            >
+              <Link href="/donation">
+                {home.nturiWenyine.cta}
+                <ArrowRightIcon className="size-4" />
+              </Link>
+            </Button>
+          </RevealOnScroll>
+        </Container>
+      </section>
+
+      <section className="bg-muted/70 py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
-          <div className="space-y-4">
+          <RevealOnScroll className="space-y-4">
             <p className="text-sm font-semibold uppercase text-primary">
-              Events preview
+              Community life
             </p>
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-              Current events at Oleander.
+              Moments that bring the school together.
             </h2>
             <p className="text-muted-foreground">
               See recent study tours, talent activities, ceremonies, and
               celebrations from the school community.
             </p>
-          </div>
+          </RevealOnScroll>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {currentEvents.map((event) => (
-              <Link
-                key={event.title}
-                href="/student-life"
-                className="group border-l-2 border-primary bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <p className="text-xs font-semibold uppercase text-primary">
-                  {event.category}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold group-hover:text-primary">
-                  {event.title}
-                </h3>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {[event.displayDate, event.time, event.location]
-                    .filter(Boolean)
-                    .join(" | ") || event.summary}
-                </p>
-              </Link>
+            {currentEvents.map((event, index) => (
+              <RevealOnScroll key={event.title} delay={index * 75}>
+                <Link
+                  href="/student-life"
+                  className="group block border-l-2 border-primary bg-card p-5 transition hover:-translate-y-0.5 hover:bg-background"
+                >
+                  <p className="text-xs font-semibold uppercase text-primary">
+                    {event.category}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold group-hover:text-primary">
+                    {event.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    {[event.displayDate, event.time, event.location]
+                      .filter(Boolean)
+                      .join(" | ") || event.summary}
+                  </p>
+                </Link>
+              </RevealOnScroll>
             ))}
           </div>
         </Container>
@@ -101,13 +144,13 @@ export function HomeHighlights() {
 
       <section className="bg-foreground py-16 text-background md:py-20">
         <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl space-y-3">
+          <RevealOnScroll className="max-w-2xl space-y-3">
             <h2 className="text-3xl font-semibold tracking-tight">
               {home.callout.title}
             </h2>
             <p className="text-background/75">{home.callout.body}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
+          </RevealOnScroll>
+          <RevealOnScroll delay={120} className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link href="/admission-process">
                 Admission Process
@@ -122,7 +165,7 @@ export function HomeHighlights() {
             >
               <Link href={phoneHref}>Call {site.shortName}</Link>
             </Button>
-          </div>
+          </RevealOnScroll>
         </Container>
       </section>
     </>

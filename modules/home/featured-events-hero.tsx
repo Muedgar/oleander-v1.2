@@ -1,128 +1,60 @@
-"use client";
-
-import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRightIcon,
-  CalendarDaysIcon,
-  DownloadIcon,
-  MapPinIcon,
-} from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { currentEvents } from "@/content/current-events";
 import { home } from "@/content/home";
 
 export function FeaturedEventsHero() {
-  const featuredEvents = currentEvents.filter((event) => event.featured);
-  const [carouselApi, setCarouselApi] = React.useState<CarouselApi>();
-
-  React.useEffect(() => {
-    if (!carouselApi || featuredEvents.length <= 1) return;
-
-    const intervalId = window.setInterval(() => {
-      carouselApi.scrollNext();
-    }, 7000);
-
-    return () => window.clearInterval(intervalId);
-  }, [carouselApi, featuredEvents.length]);
-
   return (
-    <section className="relative isolate overflow-hidden bg-background text-foreground">
-      <Carousel
-        opts={{ align: "start", loop: true }}
-        setApi={setCarouselApi}
-        className="min-h-[calc(100svh-5rem)]"
-      >
-        <CarouselContent className="ml-0">
-          {featuredEvents.map((event, index) => (
-            <CarouselItem key={event.title} className="pl-0">
-              <div className="mx-auto grid min-h-[calc(100svh-5rem)] w-full max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-[1.05fr_0.95fr] md:px-10 md:py-16 lg:gap-14">
-                <div className="order-2 md:order-2">
-                  <div className="relative mx-auto flex aspect-[4/3] max-h-[68svh] w-full items-center justify-center overflow-hidden border bg-white shadow-sm md:aspect-[5/4]">
-                    <Image
-                      src={event.image.src}
-                      alt={event.image.alt}
-                      fill
-                      priority={index === 0}
-                      sizes="(min-width: 768px) 52vw, 100vw"
-                      className="object-contain"
-                    />
-                  </div>
-                </div>
+    <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-foreground text-background">
+      <Image
+        src={home.hero.image.src}
+        alt={home.hero.image.alt}
+        fill
+        priority
+        sizes="100vw"
+        data-gsap-hero-image
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,oklch(0.18_0.02_145_/_0.88),oklch(0.18_0.02_145_/_0.52)_46%,oklch(0.18_0.02_145_/_0.12))]" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-foreground/80 to-transparent" />
 
-                <div className="order-1 pb-16 md:order-1 md:pb-0">
-                  <div className="max-w-xl space-y-6">
-                    <div className="space-y-3">
-                      <p className="text-sm font-semibold uppercase text-primary">
-                        {home.hero.eyebrow}
-                      </p>
-                      <p className="text-sm font-medium text-muted-foreground">
-                        {event.category}
-                      </p>
-                      <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
-                        {event.title}
-                      </h1>
-                      <p className="text-base leading-7 text-muted-foreground md:text-lg">
-                        {event.summary ?? home.hero.body}
-                      </p>
-                    </div>
-
-                    <div className="grid gap-3 border-y py-5 text-sm text-muted-foreground sm:grid-cols-3">
-                      {event.displayDate ? (
-                        <span className="inline-flex items-center gap-2">
-                          <CalendarDaysIcon className="size-4 shrink-0 text-primary" />
-                          {event.displayDate}
-                        </span>
-                      ) : null}
-                      {event.time ? (
-                        <span className="inline-flex items-center gap-2">
-                          <CalendarDaysIcon className="size-4 shrink-0 text-primary" />
-                          {event.time}
-                        </span>
-                      ) : null}
-                      {event.location ? (
-                        <span className="inline-flex items-center gap-2">
-                          <MapPinIcon className="size-4 shrink-0 text-primary" />
-                          {event.location}
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <div className="flex flex-wrap gap-3">
-                      <Button asChild size="lg">
-                        <a href={event.image.src} download>
-                          <DownloadIcon className="size-4" />
-                          Download Invite
-                        </a>
-                      </Button>
-                      <Button asChild size="lg" variant="outline">
-                        <Link href="/student-life">
-                          View Events
-                          <ArrowRightIcon className="size-4" />
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <div className="absolute bottom-6 right-6 z-10 flex gap-3 md:bottom-10 md:right-10">
-          <CarouselPrevious className="static translate-0 border-border bg-background/90 shadow-sm hover:bg-muted" />
-          <CarouselNext className="static translate-0 border-border bg-background/90 shadow-sm hover:bg-muted" />
+      <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-7xl items-end px-6 pb-12 pt-24 md:px-10 md:pb-16 lg:pb-20">
+        <div data-gsap-hero-copy className="max-w-4xl space-y-7">
+          <p className="max-w-max border-l-2 border-accent bg-background/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-background/85 backdrop-blur">
+            {home.hero.eyebrow}
+          </p>
+          <div className="space-y-5">
+            <h1 className="max-w-5xl text-6xl font-semibold leading-[0.92] md:text-8xl lg:text-[8.5rem]">
+              {home.hero.title}
+            </h1>
+            <p className="max-w-2xl text-lg leading-8 text-background/82 md:text-2xl md:leading-9">
+              {home.hero.body}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button
+              asChild
+              size="lg"
+              className="h-11 bg-background px-5 text-foreground hover:bg-background/86"
+            >
+              <Link href="/admission-process">
+                {home.hero.primaryCta}
+                <ArrowRightIcon className="size-4" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 border-background/45 bg-background/10 px-5 text-background hover:bg-background hover:text-foreground"
+            >
+              <Link href="/student-life">{home.hero.secondaryCta}</Link>
+            </Button>
+          </div>
         </div>
-      </Carousel>
+      </div>
     </section>
   );
 }
