@@ -2,7 +2,7 @@ export const donationPage = {
   eyebrow: "Support students",
   title: "Donation and Sponsorship",
   intro:
-    "Support vulnerable children through the Nturi Wenyine program by helping with school fees, learning materials, and other education needs.",
+    "Families, friends, and partners can support learners through school fees, learning materials, or other education-related needs.",
   waysToGive: [
     "Sponsor a student.",
     "Support school fees.",
@@ -18,20 +18,20 @@ export const donationPage = {
         name: "names",
         label: "Names",
         type: "text",
-        placeholder: "e.g. Mugabo Greg",
+        placeholder: "e.g. Full name",
         required: true,
       },
       {
         name: "address",
         label: "Address",
         type: "text",
-        placeholder: "e.g. Kigali - Rwanda",
+        placeholder: "e.g. Address",
       },
       {
         name: "email",
         label: "Email",
         type: "email",
-        placeholder: "e.g. example@email.com",
+        placeholder: "e.g. name@email.com",
         required: true,
       },
       {
@@ -44,7 +44,7 @@ export const donationPage = {
         name: "supportType",
         label: "Type of Support",
         type: "text",
-        placeholder: "e.g. Sponsor a student, school fees, materials",
+        placeholder: "e.g. School fees, materials, or sponsorship",
       },
       {
         name: "message",
@@ -55,5 +55,5 @@ export const donationPage = {
     ],
   },
   note:
-    "Thank you for your interest in supporting Oleander students. Please copy the message below and send it to the Oleander school email so the school can contact you with the next steps.",
+    "Thank you for your interest in supporting learners. Please copy the message below and send it to the school email so the school can contact you with the next steps.",
 } as const;

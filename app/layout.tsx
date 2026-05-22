@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { RouteScrollRestorer } from "@/components/layout/route-scroll-restorer";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/content/site";
@@ -55,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
@@ -64,6 +65,7 @@ export default function RootLayout({
           }}
         />
         <SiteHeader />
+        <RouteScrollRestorer />
         {children}
         <SiteFooter />
       </body>

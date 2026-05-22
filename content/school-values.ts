@@ -1,56 +1,34 @@
 export const schoolValuesPage = {
-  eyebrow: "Our foundation",
-  title: "School Values",
+  eyebrow: "School values",
+  title: "Wisdom, Knowledge, and Integrity",
   intro:
-    "Oleander's values shape how pupils learn, relate to others, and grow into responsible members of their community.",
-  values: [
+    "Oleander teaches values through classroom expectations, school routines, teacher guidance, and the way pupils relate to others.",
+  hero: {
+    title: "Values are part of daily school life.",
+    body: "Pupils are encouraged to respect others, work hard, tell the truth, take responsibility, and participate positively at school.",
+  },
+  families: [
     {
-      title: "Godly Spirit",
-      body: "We encourage children to grow with faith, humility, gratitude, and care for others.",
+      title: "Respect and Responsibility",
+      body: "Children learn to respect teachers, classmates, school property, and the responsibilities that come with learning.",
+      values: ["Respect", "Responsibility", "Dignity", "Kindness"],
     },
     {
-      title: "Respect",
-      body: "We teach pupils to value themselves, their classmates, teachers, families, and community.",
+      title: "Learning and Discipline",
+      body: "Pupils are guided to study carefully, follow instructions, complete work, and build strong academic habits.",
+      values: ["Knowledge", "Discipline", "Effort", "Success"],
     },
     {
-      title: "Self-Esteem",
-      body: "We help each child develop confidence in their worth, abilities, and potential.",
+      title: "Confidence and Creativity",
+      body: "Children are encouraged to speak, ask questions, participate in activities, and develop their talents.",
+      values: ["Confidence", "Creativity", "Participation"],
     },
     {
-      title: "Tolerance",
-      body: "We guide pupils to listen, understand differences, and live peacefully with others.",
-    },
-    {
-      title: "Success",
-      body: "We prepare pupils to work toward meaningful goals with discipline and resilience.",
-    },
-    {
-      title: "Kindness",
-      body: "We value generosity, compassion, and helping others without expecting reward.",
-    },
-    {
-      title: "Aspiration",
-      body: "We encourage pupils to dream, plan, and pursue a better future.",
-    },
-    {
-      title: "Autonomy",
-      body: "We support children as they learn to make thoughtful and responsible decisions.",
-    },
-    {
-      title: "Creativity",
-      body: "We nurture imagination, problem-solving, and the courage to form new ideas.",
-    },
-    {
-      title: "Dignity",
-      body: "We believe every child deserves to be valued, respected, and treated ethically.",
-    },
-    {
-      title: "Honesty",
-      body: "We cultivate truthfulness, integrity, and straightforward conduct.",
-    },
-    {
-      title: "Patriotism",
-      body: "We teach pupils to love their country and contribute positively to Rwanda.",
+      title: "Community and Integrity",
+      body: "The school encourages honesty, cooperation, tolerance, and a positive attitude toward family and community.",
+      values: ["Integrity", "Honesty", "Tolerance", "Community"],
     },
   ],
+  closingLine:
+    "These values help pupils become responsible learners at school, at home, and in the community.",
 } as const;

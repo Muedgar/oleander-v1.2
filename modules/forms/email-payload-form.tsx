@@ -131,7 +131,7 @@ export function EmailPayloadForm({
         })}
 
         <div className="flex flex-wrap gap-3 sm:col-span-2">
-          <Button type="submit">
+          <Button type="submit" variant="brand">
             <MailIcon className="size-4" />
             {submitLabel}
           </Button>
